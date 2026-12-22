@@ -33,7 +33,9 @@ import aboutFactory from './assets/images/about_factory.jpg';
 import wechatQr from './assets/images/wechat_qr.png';
 import { 
   COMPANY_INFO, 
-  PRODUCT_CATEGORIES, 
+  PRODUCT_CATEGORIES,
+  INDOOR_CATALOGS,
+  ENTRANCE_SERIES,
   CORE_ADVANTAGES, 
   SERVICE_CAPABILITIES, 
   FAQS 
@@ -59,8 +61,8 @@ export default function App() {
     { name: '产品中心', href: '#products' },
     { name: '核心优势', href: '#advantages' },
     { name: '工程案例', href: '#cases' },
-    { name: '关于我们', href: '/about.html' },
-    { name: '门业百科', href: '/pages/blog/' },
+    { name: '关于我们', href: '#about' },
+    { name: '门业百科', href: '/pages/blog/index.html' },
     { name: '常见问题', href: '#faq' },
     { name: '联系我们', href: '#contact' },
   ];
@@ -257,10 +259,10 @@ export default function App() {
         </div>
       </section>
 
-      {/* Product Categories */}
+      {/* Product Categories — 室内门 + 高端入户门 合并模块 */}
       <section id="products" className="py-24 bg-neutral-50">
         <div className="max-w-7xl mx-auto px-4">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
             <div className="max-w-2xl">
               <h2 className="text-sm font-bold text-brand-primary tracking-[0.3em] mb-4">产品中心</h2>
               <h3 className="text-4xl md:text-5xl font-serif font-bold leading-tight">
@@ -268,31 +270,35 @@ export default function App() {
               </h3>
             </div>
             <p className="text-neutral-500 max-w-sm">
-              从经典实木到现代极简铝木门，我们坚持采用E0级以上环保标准，为您打造安心舒适的家居环境。
+              从室内实木门、铝木门到高端入户装甲门与品牌电子画册，坚持 E0 级以上环保标准，工厂直供，为您打造安心舒适的家居环境。
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {PRODUCT_CATEGORIES.map((category) => (
-              <motion.div 
-                key={category.id}
+          {/* 室内门系列 */}
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-6 border-l-4 border-brand-accent pl-4">
+            <h4 className="text-2xl font-serif font-bold text-brand-primary">室内门系列</h4>
+            <span className="text-sm text-neutral-400">实木门 · 免漆门 · 铝木门 · 定制特种门 · 品牌画册</span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+            {[...PRODUCT_CATEGORIES, ...INDOOR_CATALOGS].map((category, idx) => (
+              <motion.div
+                key={category.id + idx}
                 whileHover={{ y: -10 }}
                 className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-neutral-100 flex flex-col h-full"
               >
-                <div className="aspect-[4/5] overflow-hidden">
-                  <img 
-                    src={category.image} 
+                <div className="aspect-[4/3] overflow-hidden">
+                  <img
+                    src={category.image}
                     alt={category.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                     referrerPolicy="no-referrer"
+                    loading="lazy"
                   />
                 </div>
-                <div className="p-6 flex flex-col flex-grow">
-                  <h4 className="text-xl font-bold mb-3">{category.title}</h4>
-                  <p className="text-sm text-neutral-600 mb-6 leading-relaxed flex-grow">
-                    {category.description}
-                  </p>
-                  <ul className="space-y-2 mb-6">
+                <div className="p-5 flex flex-col flex-grow">
+                  <h5 className="text-lg font-bold mb-2">{category.title}</h5>
+                  <p className="text-sm text-neutral-600 mb-4 leading-relaxed flex-grow">{category.description}</p>
+                  <ul className="space-y-2 mb-5">
                     {category.features.slice(0, 3).map((feat, i) => (
                       <li key={i} className="text-xs text-neutral-500 flex items-center gap-2">
                         <CheckCircle2 size={12} className="text-brand-accent" />
@@ -300,11 +306,54 @@ export default function App() {
                       </li>
                     ))}
                   </ul>
-                  <a 
+                  <a
                     href={`/products/${category.id}.html`}
                     className="w-full py-3 border border-neutral-200 rounded-lg text-sm font-bold hover:bg-neutral-50 transition-colors text-center"
                   >
                     查看详情
+                  </a>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* 高端入户门系列 */}
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-6 border-l-4 border-brand-accent pl-4">
+            <h4 className="text-2xl font-serif font-bold text-brand-primary">高端入户门系列</h4>
+            <span className="text-sm text-neutral-400">铝雕门 · 90D · 经典 · 插铰A包 · 配件工艺</span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {ENTRANCE_SERIES.map((series) => (
+              <motion.div
+                key={series.id}
+                whileHover={{ y: -10 }}
+                className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-neutral-100 flex flex-col h-full"
+              >
+                <div className="aspect-[4/3] overflow-hidden">
+                  <img
+                    src={series.image}
+                    alt={series.title}
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="p-5 flex flex-col flex-grow">
+                  <h5 className="text-lg font-bold mb-2">{series.title}</h5>
+                  <p className="text-sm text-neutral-600 mb-4 leading-relaxed flex-grow">{series.description}</p>
+                  <ul className="space-y-2 mb-5">
+                    {series.features.slice(0, 3).map((feat, i) => (
+                      <li key={i} className="text-xs text-neutral-500 flex items-center gap-2">
+                        <CheckCircle2 size={12} className="text-brand-accent" />
+                        {feat}
+                      </li>
+                    ))}
+                  </ul>
+                  <a
+                    href={`/products/${series.id}.html`}
+                    className="w-full py-3 border border-neutral-200 rounded-lg text-sm font-bold hover:bg-neutral-50 transition-colors text-center"
+                  >
+                    翻看图册
                   </a>
                 </div>
               </motion.div>
@@ -728,6 +777,8 @@ export default function App() {
                 {PRODUCT_CATEGORIES.map(cat => (
                   <li key={cat.id}><a href="#products" className="hover:text-white transition-colors">{cat.title}</a></li>
                 ))}
+                <li><a href="/products/entrance-aluminum-carved.html" className="hover:text-white transition-colors">高端入户门系列</a></li>
+                <li><a href="/products/catalog-meichuang.html" className="hover:text-white transition-colors">品牌门窗画册（室内门）</a></li>
               </ul>
             </div>
 
@@ -763,6 +814,9 @@ export default function App() {
     </div>
   );
 }
-
-
-
+
+
+
+
+
+

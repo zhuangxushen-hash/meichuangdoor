@@ -154,3 +154,89 @@ export const FAQS = [
     answer: "可以。工厂月产能 5000+ 套、3000 ㎡ 数控生产线、自有安装团队，已承接多项百万级批量项目：XX 花园入户门 1280 套（约 400 万合同额）、XX 工业园整套门 860 套（约 95 万）、XX 酒店整套门 320 套（约 68 万），批量单稳定排产 10-18 天交付。",
   },
 ];
+
+
+// ===== 产品中心 · 室内门补充（品牌电子画册，归入室内门系列） =====
+export const INDOOR_CATALOGS = [
+  {
+    id: "catalog-meichuang",
+    title: "美创铂筑门窗",
+    description: "80 页品牌门窗电子画册在线翻阅，按图选款，工厂直供定制。",
+    features: ["80 页电子画册", "在线翻阅", "按图选款"],
+    image: "/assets/entrance/covers/catalog-meichuang_cover.webp",
+  },
+  {
+    id: "catalog-damai",
+    title: "大唛·千年",
+    description: "防潮碳晶木门与同色铝木门电子画册，防水防潮、健康环保。",
+    features: ["防潮碳晶木门", "同色铝木门", "92 页画册"],
+    image: "/assets/entrance/covers/catalog-damai_cover.webp",
+  },
+  {
+    id: "catalog-hongqiantu",
+    title: "红千兔门墙柜",
+    description: "健康木门、铝木门与门墙柜一体化电子画册，居家木门新美学。",
+    features: ["健康木门", "门墙柜一体", "68 页画册"],
+    image: "/assets/entrance/covers/catalog-hongqiantu_cover.webp",
+  },
+  {
+    id: "catalog-jingjie",
+    title: "静界新高定",
+    description: "框门同色铝木门与健康无漆木门电子画册，真免漆真健康。",
+    features: ["框门同色", "健康无漆", "68 页画册"],
+    image: "/assets/entrance/covers/catalog-jingjie_cover.webp",
+  },
+  {
+    id: "catalog-dashi",
+    title: "2026大师系列",
+    description: "高端艺术面板电子画册，触感与视觉的双重美学享受。",
+    features: ["高端艺术面板", "双重美学", "58 页画册"],
+    image: "/assets/entrance/covers/catalog-dashi_cover.webp",
+  },
+  {
+    id: "catalog-tongfu",
+    title: "同福环保漆木门",
+    description: "经典橡木与实色橡木系列高端环保漆木门图册，丰富色卡扫码可查。",
+    features: ["环保漆木门", "经典橡木系列", "136 页画册"],
+    image: "/assets/entrance/covers/catalog-tongfu_cover.webp",
+  },
+];
+
+// ===== 产品中心 · 高端入户门系列（铝雕门 / 90D / 经典 / 插铰A包 / 配件工艺） =====
+export const ENTRANCE_SERIES = [
+  {
+    id: "entrance-aluminum-carved",
+    title: "铝雕门系列",
+    description: "铝雕浮雕工艺高端入户装甲门，氟碳与肤感喷涂，支持非标定制。",
+    features: ["铝雕浮雕", "高端装甲门", "按图定制"],
+    image: "/assets/entrance/covers/entrance-aluminum-carved_cover.webp",
+  },
+  {
+    id: "entrance-90d",
+    title: "90D 系列",
+    description: "定制高端入户门 90D 系列，简约精致，多种配色可选。",
+    features: ["简约精致", "多色可选", "工厂直供"],
+    image: "/assets/entrance/covers/entrance-90d_cover.webp",
+  },
+  {
+    id: "entrance-classic",
+    title: "经典系列",
+    description: "定制高端入户门经典系列，经典耐看，恒久品质。",
+    features: ["经典耐看", "恒久品质", "精工细作"],
+    image: "/assets/entrance/covers/entrance-classic_cover.webp",
+  },
+  {
+    id: "entrance-hinge-a",
+    title: "插铰A包系列",
+    description: "定制高端入户门插铰A包系列，结构稳固，精工细节。",
+    features: ["结构稳固", "精工细节", "耐用可靠"],
+    image: "/assets/entrance/covers/entrance-hinge-a_cover.webp",
+  },
+  {
+    id: "entrance-parts",
+    title: "配件与工艺",
+    description: "镂空门花、门框包边款式汇总与定制工艺注意事项。",
+    features: ["镂空门花", "门框包边", "定制工艺"],
+    image: "/assets/entrance/covers/entrance-parts_cover.webp",
+  },
+];
