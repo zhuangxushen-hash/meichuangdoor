@@ -105,6 +105,47 @@
       .book-nav { width: 34px; height: 34px; font-size: 20px; }
     }
     @media (max-width: 640px) { .hero h1 { font-size: 26px; } .hero p { font-size: 15px; } main { padding: 24px 12px 40px; } .breadcrumbs { padding: 14px 12px 0; font-size: 12px; } .lb-prev { left: 6px; } .lb-next { right: 6px; } }
+  
+    /* reader-v2 宽屏自适应 + 沉浸全屏 */
+    main { max-width: 100%; }
+    .breadcrumbs, .intro, .tabs, .cta-bar { max-width: 1200px; }
+    .book-shell { width: min(100%, 1800px); margin-left: auto; margin-right: auto; padding: 16px 20px; }
+    .book-top { justify-content: flex-start; }
+    .book-title { margin-right: auto; }
+    .book-full-btn { border: 1px solid #B8860B; background: #4E342E; color: #E9C46A; font-size: 13px; padding: 7px 15px; border-radius: 999px; cursor: pointer; margin-left: 10px; }
+    .book-full-btn:hover { filter: brightness(1.15); }
+    .book-stage { position: relative; gap: 0; }
+    .book-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; }
+    #bPrev { left: 6px; } #bNext { right: 6px; }
+    .book-leaves { max-width: none; min-height: 0; padding: 8px; }
+    .book-leaves .leaf img { height: auto; width: auto; max-width: calc(100vw - 150px); max-height: calc(100vh - 215px); object-fit: contain; }
+    .book-leaves.spread .leaf img { height: auto; width: auto; max-width: calc((100vw - 170px) / 2); max-height: calc(100vh - 215px); }
+    /* 沉浸全屏模式 */
+    body.immersive { overflow: hidden; }
+    body.immersive header, body.immersive .hero, body.immersive .breadcrumbs,
+    body.immersive .intro, body.immersive .tabs, body.immersive .cta-bar,
+    body.immersive footer, body.immersive .hint, body.immersive main > section > h2,
+    body.immersive .filmstrip { display: none !important; }
+    body.immersive main { max-width: none; padding: 0; margin: 0; }
+    body.immersive .book-shell { position: fixed; inset: 0; width: 100vw; height: 100vh; max-width: none; margin: 0; border: none; border-radius: 0; background: #171210; padding: 10px 16px; display: flex; flex-direction: column; z-index: 9000; }
+    body.immersive .book-top { margin-bottom: 6px; }
+    body.immersive .book-title, body.immersive .book-counter, body.immersive .book-counter strong { color: #E9C46A; }
+    body.immersive .book-stage { flex: 1; min-height: 0; }
+    body.immersive .book-leaves { background: transparent; box-shadow: none; padding: 0; min-height: 0; }
+    body.immersive .book-leaves .leaf img { max-height: calc(100vh - 110px); max-width: calc(100vw - 130px); }
+    body.immersive .book-leaves.spread .leaf img { max-height: calc(100vh - 110px); max-width: calc((100vw - 150px) / 2); }
+    body.immersive .book-caption { color: #d9c7ae; min-height: 20px; margin: 6px 0 0; }
+    body.immersive .book-caption .model { background: #2b1d18; border-color: #B8860B; color: #E9C46A; }
+    body.immersive .book-nav { width: 52px; height: 52px; font-size: 28px; }
+    body.immersive #bPrev { left: 14px; } body.immersive #bNext { right: 14px; }
+    body.immersive #mc-lang-switcher { top: auto; bottom: 14px; right: 14px; z-index: 9500; }
+    @media (max-width: 768px) {
+      .book-shell { width: 100%; padding: 10px; }
+      .book-leaves .leaf img { max-width: calc(100vw - 90px); max-height: calc(100vh - 200px); }
+      .book-leaves.spread .leaf img { max-width: calc((100vw - 100px) / 2); }
+      .book-nav { width: 34px; height: 34px; font-size: 20px; }
+    }
+
   </style>
 </head>
 <body>
@@ -150,7 +191,7 @@
       <div class="book-shell">
         <div class="book-top">
           <span class="book-title">插铰稳固入户门 · 电子图册</span>
-          <span class="book-counter">第 <strong id="bCur">1</strong> / <span id="bTotal">1</span> 页</span>
+          <span class="book-counter">第 <strong id="bCur">1</strong> / <span id="bTotal">1</span> 页</span><button class="book-full-btn" id="bFull" title="沉浸全屏阅读，Esc 退出">全屏阅读</button>
         </div>
         <div class="book-stage">
           <button class="book-nav" id="bPrev" aria-label="上一页">&#8249;</button>
@@ -212,7 +253,7 @@
     <button class="lb-nav lb-next" id="lbNext" aria-label="下一页">&#8250;</button>
     <div class="lb-cap" id="lbCap"></div>
   </div>
-  <script id="slides-data" type="application/json">[{"leaves":[{"thumb":"/assets/entrance/covers/entrance-hinge-a_cover.webp","full":"/assets/entrance/covers/entrance-hinge-a_cover.jpg"}],"caption":"CUSTOMIZED HIGH-END ENTRANCE DOORS 插铰A 包 系列 ELEGANT AND ATMOSPHERIC SERIES 86","label":"第 87 页","model":""},{"leaves":[{"thumb":"/assets/entrance/page_thumb/local_page_88.webp","full":"/assets/entrance/page/local_page_88.jpg"}],"caption":"A2024+A2 奔驰灰+ 米黄色宝马金 87 插铰A 包 系列","label":"第 88 页","model":"A2024"},{"leaves":[{"thumb":"/assets/entrance/page_thumb/local_page_89.webp","full":"/assets/entrance/page/local_page_89.jpg"}],"caption":"A1036+A5 直线粗布纹古铜金+ 幻影黑 A1038+A6 辛巴纹褐金+ 黑钛金拉丝 A1033+A2 星空蓝+ 幻影黑 A1025+A5 辛巴纹褐金+ 幻影黑 88 插铰A 包 系列","label":"第 89 页","model":"A1036"},{"leaves":[{"thumb":"/assets/entrance/page_thumb/local_page_90.webp","full":"/assets/entrance/page/local_page_90.jpg"}],"caption":"A1042+A5 直线粗布纹古铜金+ 幻影黑 A1028+A5 拉丝宝马灰+ 黑钛金拉丝 89 插铰A 包 系列","label":"第 90 页","model":"A1042"},{"leaves":[{"thumb":"/assets/entrance/covers/entrance-hinge-a_back.webp","full":"/assets/entrance/covers/entrance-hinge-a_back.jpg"}],"caption":"A2024 奔驰灰+ 米黄色宝马金 A1025-2+A5 直线粗布纹古铜金+ 幻影黑 90 插铰A 包 系列","label":"第 91 页","model":"A2024"}]</script>
+  <script id="slides-data" type="application/json">[{"leaves":[{"thumb":"/assets/entrance/spread/entrance-hinge-a_cover.webp","full":"/assets/entrance/spread/entrance-hinge-a_cover.jpg"}],"label":"第 1 页","caption":""},{"leaves":[{"thumb":"/assets/entrance/page_thumb/local_page_88.webp","full":"/assets/entrance/page/local_page_88.jpg"},{"thumb":"/assets/entrance/page_thumb/local_page_89.webp","full":"/assets/entrance/page/local_page_89.jpg"}],"label":"第 2–3 页","caption":""},{"leaves":[{"thumb":"/assets/entrance/page_thumb/local_page_90.webp","full":"/assets/entrance/page/local_page_90.jpg"},{"thumb":"/assets/entrance/spread/entrance-hinge-a_back.webp","full":"/assets/entrance/spread/entrance-hinge-a_back.jpg"}],"label":"第 4–5 页","caption":""}]</script>
   <script>
   (function(){
     var slides = JSON.parse(document.getElementById('slides-data').textContent);
@@ -293,6 +334,32 @@
       if(e.key==='ArrowRight'){ go(cur+1); openLb(); }
     });
     render();
+
+    // reader-v2 全屏阅读(A沉浸 + B浏览器真全屏)
+    var bFull = document.getElementById('bFull');
+    function setFullLabel(on){ if(bFull) bFull.textContent = on ? '退出全屏' : '全屏阅读'; }
+    function enterImmersive(){
+      document.body.classList.add('immersive');
+      setFullLabel(true);
+      var el = document.documentElement;
+      if(el.requestFullscreen){ el.requestFullscreen().catch(function(){}); }
+    }
+    function exitImmersive(){
+      document.body.classList.remove('immersive');
+      setFullLabel(false);
+      if(document.fullscreenElement && document.exitFullscreen){ document.exitFullscreen().catch(function(){}); }
+    }
+    if(bFull) bFull.addEventListener('click', function(){
+      if(document.body.classList.contains('immersive')) exitImmersive(); else enterImmersive();
+    });
+    document.addEventListener('fullscreenchange', function(){
+      if(!document.fullscreenElement && document.body.classList.contains('immersive')){
+        document.body.classList.remove('immersive'); setFullLabel(false);
+      }
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key==='Escape' && document.body.classList.contains('immersive') && !lb.classList.contains('open')) exitImmersive();
+    });
   })();
   </script>
 </body>
