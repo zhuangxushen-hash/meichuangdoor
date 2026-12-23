@@ -458,6 +458,87 @@ const FAQS = [
     answer: "可以。工厂月产能 5000+ 套、3000 ㎡ 数控生产线、自有安装团队，已承接多项百万级批量项目：XX 花园入户门 1280 套（约 400 万合同额）、XX 工业园整套门 860 套（约 95 万）、XX 酒店整套门 320 套（约 68 万），批量单稳定排产 10-18 天交付。"
   }
 ];
+const INDOOR_CATALOGS = [
+  {
+    id: "catalog-meichuang",
+    title: "美创铂筑门窗",
+    description: "80 页品牌门窗电子画册在线翻阅，按图选款，工厂直供定制。",
+    features: ["80 页电子画册", "在线翻阅", "按图选款"],
+    image: "/assets/entrance/covers/catalog-meichuang_cover.webp"
+  },
+  {
+    id: "catalog-damai",
+    title: "大唛·千年",
+    description: "防潮碳晶木门与同色铝木门电子画册，防水防潮、健康环保。",
+    features: ["防潮碳晶木门", "同色铝木门", "92 页画册"],
+    image: "/assets/entrance/covers/catalog-damai_cover.webp"
+  },
+  {
+    id: "catalog-hongqiantu",
+    title: "红千兔门墙柜",
+    description: "健康木门、铝木门与门墙柜一体化电子画册，居家木门新美学。",
+    features: ["健康木门", "门墙柜一体", "68 页画册"],
+    image: "/assets/entrance/covers/catalog-hongqiantu_cover.webp"
+  },
+  {
+    id: "catalog-jingjie",
+    title: "静界新高定",
+    description: "框门同色铝木门与健康无漆木门电子画册，真免漆真健康。",
+    features: ["框门同色", "健康无漆", "68 页画册"],
+    image: "/assets/entrance/covers/catalog-jingjie_cover.webp"
+  },
+  {
+    id: "catalog-dashi",
+    title: "2026大师系列",
+    description: "高端艺术面板电子画册，触感与视觉的双重美学享受。",
+    features: ["高端艺术面板", "双重美学", "58 页画册"],
+    image: "/assets/entrance/covers/catalog-dashi_cover.webp"
+  },
+  {
+    id: "catalog-tongfu",
+    title: "同福环保漆木门",
+    description: "经典橡木与实色橡木系列高端环保漆木门图册，丰富色卡扫码可查。",
+    features: ["环保漆木门", "经典橡木系列", "136 页画册"],
+    image: "/assets/entrance/covers/catalog-tongfu_cover.webp"
+  }
+];
+const ENTRANCE_SERIES = [
+  {
+    id: "entrance-aluminum-carved",
+    title: "铝雕门系列",
+    description: "铝雕浮雕工艺高端入户装甲门，氟碳与肤感喷涂，支持非标定制。",
+    features: ["铝雕浮雕", "高端装甲门", "按图定制"],
+    image: "/assets/entrance/covers/entrance-aluminum-carved_cover.webp"
+  },
+  {
+    id: "entrance-90d",
+    title: "90D 系列",
+    description: "定制高端入户门 90D 系列，简约精致，多种配色可选。",
+    features: ["简约精致", "多色可选", "工厂直供"],
+    image: "/assets/entrance/covers/entrance-90d_cover.webp"
+  },
+  {
+    id: "entrance-classic",
+    title: "经典系列",
+    description: "定制高端入户门经典系列，经典耐看，恒久品质。",
+    features: ["经典耐看", "恒久品质", "精工细作"],
+    image: "/assets/entrance/covers/entrance-classic_cover.webp"
+  },
+  {
+    id: "entrance-hinge-a",
+    title: "插铰A包系列",
+    description: "定制高端入户门插铰A包系列，结构稳固，精工细节。",
+    features: ["结构稳固", "精工细节", "耐用可靠"],
+    image: "/assets/entrance/covers/entrance-hinge-a_cover.webp"
+  },
+  {
+    id: "entrance-parts",
+    title: "配件与工艺",
+    description: "镂空门花、门框包边款式汇总与定制工艺注意事项。",
+    features: ["镂空门花", "门框包边", "定制工艺"],
+    image: "/assets/entrance/covers/entrance-parts_cover.webp"
+  }
+];
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -476,8 +557,8 @@ function App() {
     { name: "产品中心", href: "#products" },
     { name: "核心优势", href: "#advantages" },
     { name: "工程案例", href: "#cases" },
-    { name: "关于我们", href: "/about.html" },
-    { name: "门业百科", href: "/pages/blog/" },
+    { name: "关于我们", href: "#about" },
+    { name: "门业百科", href: "/pages/blog/index.html" },
     { name: "常见问题", href: "#faq" },
     { name: "联系我们", href: "#contact" }
   ];
@@ -673,7 +754,7 @@ function App() {
       /* @__PURE__ */ jsx("span", { className: "text-xs text-neutral-500 uppercase tracking-wider font-semibold mt-1", children: stat.label })
     ] }, idx)) }) }),
     /* @__PURE__ */ jsx("section", { id: "products", className: "py-24 bg-neutral-50", children: /* @__PURE__ */ jsxs("div", { className: "max-w-7xl mx-auto px-4", children: [
-      /* @__PURE__ */ jsxs("div", { className: "flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6", children: [
+      /* @__PURE__ */ jsxs("div", { className: "flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6", children: [
         /* @__PURE__ */ jsxs("div", { className: "max-w-2xl", children: [
           /* @__PURE__ */ jsx("h2", { className: "text-sm font-bold text-brand-primary tracking-[0.3em] mb-4", children: "产品中心" }),
           /* @__PURE__ */ jsxs("h3", { className: "text-4xl md:text-5xl font-serif font-bold leading-tight", children: [
@@ -682,27 +763,32 @@ function App() {
             "致力于满足全屋定制需求"
           ] })
         ] }),
-        /* @__PURE__ */ jsx("p", { className: "text-neutral-500 max-w-sm", children: "从经典实木到现代极简铝木门，我们坚持采用E0级以上环保标准，为您打造安心舒适的家居环境。" })
+        /* @__PURE__ */ jsx("p", { className: "text-neutral-500 max-w-sm", children: "从室内实木门、铝木门到高端入户装甲门与品牌电子画册，坚持 E0 级以上环保标准，工厂直供，为您打造安心舒适的家居环境。" })
       ] }),
-      /* @__PURE__ */ jsx("div", { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6", children: PRODUCT_CATEGORIES.map((category) => /* @__PURE__ */ jsxs(
+      /* @__PURE__ */ jsxs("div", { className: "flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-6 border-l-4 border-brand-accent pl-4", children: [
+        /* @__PURE__ */ jsx("h4", { className: "text-2xl font-serif font-bold text-brand-primary", children: "室内门系列" }),
+        /* @__PURE__ */ jsx("span", { className: "text-sm text-neutral-400", children: "实木门 · 免漆门 · 铝木门 · 定制特种门 · 品牌画册" })
+      ] }),
+      /* @__PURE__ */ jsx("div", { className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16", children: [...PRODUCT_CATEGORIES, ...INDOOR_CATALOGS].map((category, idx) => /* @__PURE__ */ jsxs(
         motion.div,
         {
           whileHover: { y: -10 },
           className: "bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-neutral-100 flex flex-col h-full",
           children: [
-            /* @__PURE__ */ jsx("div", { className: "aspect-[4/5] overflow-hidden", children: /* @__PURE__ */ jsx(
+            /* @__PURE__ */ jsx("div", { className: "aspect-[4/3] overflow-hidden", children: /* @__PURE__ */ jsx(
               "img",
               {
                 src: category.image,
                 alt: category.title,
-                className: "w-full h-full object-cover group-hover:scale-105 transition-transform duration-700",
-                referrerPolicy: "no-referrer"
+                className: "w-full h-full object-cover hover:scale-105 transition-transform duration-700",
+                referrerPolicy: "no-referrer",
+                loading: "lazy"
               }
             ) }),
-            /* @__PURE__ */ jsxs("div", { className: "p-6 flex flex-col flex-grow", children: [
-              /* @__PURE__ */ jsx("h4", { className: "text-xl font-bold mb-3", children: category.title }),
-              /* @__PURE__ */ jsx("p", { className: "text-sm text-neutral-600 mb-6 leading-relaxed flex-grow", children: category.description }),
-              /* @__PURE__ */ jsx("ul", { className: "space-y-2 mb-6", children: category.features.slice(0, 3).map((feat, i) => /* @__PURE__ */ jsxs("li", { className: "text-xs text-neutral-500 flex items-center gap-2", children: [
+            /* @__PURE__ */ jsxs("div", { className: "p-5 flex flex-col flex-grow", children: [
+              /* @__PURE__ */ jsx("h5", { className: "text-lg font-bold mb-2", children: category.title }),
+              /* @__PURE__ */ jsx("p", { className: "text-sm text-neutral-600 mb-4 leading-relaxed flex-grow", children: category.description }),
+              /* @__PURE__ */ jsx("ul", { className: "space-y-2 mb-5", children: category.features.slice(0, 3).map((feat, i) => /* @__PURE__ */ jsxs("li", { className: "text-xs text-neutral-500 flex items-center gap-2", children: [
                 /* @__PURE__ */ jsx(CircleCheck, { size: 12, className: "text-brand-accent" }),
                 feat
               ] }, i)) }),
@@ -717,7 +803,47 @@ function App() {
             ] })
           ]
         },
-        category.id
+        category.id + idx
+      )) }),
+      /* @__PURE__ */ jsxs("div", { className: "flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-6 border-l-4 border-brand-accent pl-4", children: [
+        /* @__PURE__ */ jsx("h4", { className: "text-2xl font-serif font-bold text-brand-primary", children: "高端入户门系列" }),
+        /* @__PURE__ */ jsx("span", { className: "text-sm text-neutral-400", children: "铝雕门 · 90D · 经典 · 插铰A包 · 配件工艺" })
+      ] }),
+      /* @__PURE__ */ jsx("div", { className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6", children: ENTRANCE_SERIES.map((series) => /* @__PURE__ */ jsxs(
+        motion.div,
+        {
+          whileHover: { y: -10 },
+          className: "bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-neutral-100 flex flex-col h-full",
+          children: [
+            /* @__PURE__ */ jsx("div", { className: "aspect-[4/3] overflow-hidden", children: /* @__PURE__ */ jsx(
+              "img",
+              {
+                src: series.image,
+                alt: series.title,
+                className: "w-full h-full object-cover hover:scale-105 transition-transform duration-700",
+                referrerPolicy: "no-referrer",
+                loading: "lazy"
+              }
+            ) }),
+            /* @__PURE__ */ jsxs("div", { className: "p-5 flex flex-col flex-grow", children: [
+              /* @__PURE__ */ jsx("h5", { className: "text-lg font-bold mb-2", children: series.title }),
+              /* @__PURE__ */ jsx("p", { className: "text-sm text-neutral-600 mb-4 leading-relaxed flex-grow", children: series.description }),
+              /* @__PURE__ */ jsx("ul", { className: "space-y-2 mb-5", children: series.features.slice(0, 3).map((feat, i) => /* @__PURE__ */ jsxs("li", { className: "text-xs text-neutral-500 flex items-center gap-2", children: [
+                /* @__PURE__ */ jsx(CircleCheck, { size: 12, className: "text-brand-accent" }),
+                feat
+              ] }, i)) }),
+              /* @__PURE__ */ jsx(
+                "a",
+                {
+                  href: `/products/${series.id}.html`,
+                  className: "w-full py-3 border border-neutral-200 rounded-lg text-sm font-bold hover:bg-neutral-50 transition-colors text-center",
+                  children: "翻看图册"
+                }
+              )
+            ] })
+          ]
+        },
+        series.id
       )) })
     ] }) }),
     /* @__PURE__ */ jsxs("section", { id: "advantages", className: "py-24 bg-neutral-900 text-white", children: [
@@ -1064,7 +1190,11 @@ function App() {
         ] }),
         /* @__PURE__ */ jsxs("div", { children: [
           /* @__PURE__ */ jsx("h5", { className: "font-bold mb-6 text-brand-accent tracking-widest uppercase text-xs", children: "产品系列" }),
-          /* @__PURE__ */ jsx("ul", { className: "space-y-4 text-sm text-neutral-400", children: PRODUCT_CATEGORIES.map((cat) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx("a", { href: "#products", className: "hover:text-white transition-colors", children: cat.title }) }, cat.id)) })
+          /* @__PURE__ */ jsxs("ul", { className: "space-y-4 text-sm text-neutral-400", children: [
+            PRODUCT_CATEGORIES.map((cat) => /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx("a", { href: "#products", className: "hover:text-white transition-colors", children: cat.title }) }, cat.id)),
+            /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx("a", { href: "/products/entrance-aluminum-carved.html", className: "hover:text-white transition-colors", children: "高端入户门系列" }) }),
+            /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx("a", { href: "/products/catalog-meichuang.html", className: "hover:text-white transition-colors", children: "品牌门窗画册（室内门）" }) })
+          ] })
         ] }),
         /* @__PURE__ */ jsxs("div", { children: [
           /* @__PURE__ */ jsx("h5", { className: "font-bold mb-6 text-brand-accent tracking-widest uppercase text-xs", children: "企业资质" }),
