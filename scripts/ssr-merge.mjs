@@ -67,6 +67,30 @@ if (remainingOpacity > 0 || remainingTransform > 0) {
     leftOvers.forEach(s => console.log('     ' + s));
 }
 
+// ========== 站长验证文件同步到 dist-ssr ==========
+// SSR 构建会清空 dist-ssr；百度/Bing/字节等验证文件必须保留在部署产物根目录
+const PUBLIC_DIR = path.join(root, 'public');
+const DIST_SSR_DIR = path.join(root, 'dist-ssr');
+const VERIFY_PATTERNS = [
+    /^baidu_verify_.*\.html$/i,
+    /^BingSiteAuth\.xml$/i,
+    /^ByteDanceVerify\.html$/i,
+    /_ByteDanceVerify\.html$/i,
+    /^[0-9a-f]{32}\.txt$/i,
+];
+let verifyCopied = [];
+if (fs.existsSync(PUBLIC_DIR) && fs.existsSync(DIST_SSR_DIR)) {
+    for (const name of fs.readdirSync(PUBLIC_DIR)) {
+        const full = path.join(PUBLIC_DIR, name);
+        if (!fs.statSync(full).isFile()) continue;
+        if (!VERIFY_PATTERNS.some(re => re.test(name))) continue;
+        fs.copyFileSync(full, path.join(DIST_SSR_DIR, name));
+        verifyCopied.push(name);
+    }
+}
+console.log(`🔑 验证文件同步到 dist-ssr: ${verifyCopied.length} 个`);
+verifyCopied.forEach(n => console.log(`   ${n}`));
+
 // 合并 index.html
 let indexHtml = fs.readFileSync(DIST_INDEX, 'utf8');
 const beforeIndex = indexHtml.length;
