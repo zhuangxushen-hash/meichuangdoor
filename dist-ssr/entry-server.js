@@ -496,7 +496,7 @@ const INDOOR_CATALOGS = [
   },
   {
     id: "catalog-tongfu",
-    title: "同福环保漆木门",
+    title: "美创环保漆木门",
     description: "经典橡木与实色橡木系列高端环保漆木门图册，丰富色卡扫码可查。",
     features: ["环保漆木门", "经典橡木系列", "136 页画册"],
     image: "/assets/entrance/covers/catalog-tongfu_cover.webp"
